@@ -16,6 +16,7 @@ public sealed class AlternatingClimbFlow : MonoBehaviour
     [Min(0.1f)] public float strokeDuration = 1.8f;
     [Min(0)] public float loopPause = 0;
     public bool loop = true;
+    [NonSerialized] public float visibilityWeight = 1f;
     [Min(0)] public float hdrIntensity = 1f;
     [Min(0)] public float impactIntensity = 0.18f;
     [Min(0.01f)] public float impactDuration = 0.32f;
@@ -34,6 +35,7 @@ public sealed class AlternatingClimbFlow : MonoBehaviour
     static readonly int Intensity = Shader.PropertyToID("_HDRIntensity");
     static readonly int Impact = Shader.PropertyToID("_Impact");
     static readonly int Viewer = Shader.PropertyToID("_ViewerPosition");
+    static readonly int HintOpacity = Shader.PropertyToID("_HintOpacity");
     sealed class State
     {
         public Renderer renderer;
@@ -160,6 +162,7 @@ public sealed class AlternatingClimbFlow : MonoBehaviour
         s.renderer.GetPropertyBlock(s.block);
         s.block.SetFloat(Progress,progress);
         s.block.SetFloat(Intensity,intensity);
+        s.block.SetFloat(HintOpacity,visibilityWeight);
         s.block.SetFloat(Impact,impact);
         Vector3 p=vrCamera ? vrCamera.transform.position : Vector3.zero;
         s.block.SetVector(Viewer,new Vector4(p.x,p.y,p.z,vrCamera ? 1 : 0));

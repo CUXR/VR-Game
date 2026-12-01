@@ -242,3 +242,13 @@ Core source directories: `Assets/Scripts/Tutorial`, `Assets/Resources/TutorialDe
 For new hints, duplicate a `ControllerHintDefinition`, assign its existing control, prefab, anchor, matching target, label and offsets, then add it to Additional Hints. Use **VR Game > UI > Prepare Reusable Controller Hints** to prepare generated hint assets and fonts. Avoid adding a new presenter for a configuration-only variation.
 
 The earlier narrative discussion established a robot escaping an abandoned laboratory and explored diagnostic HUDs, wrist projections, recovery/calibration terminology and environmental guidance. These were design concepts. The discussion does not prove that a complete boot sequence, wrist projector, laboratory guidance system or module-recovery progression exists in the current tutorial. Future narrative work can reuse those ideas without treating them as implemented requirements.
+
+## Delayed climbing assistance (2026-12-01)
+- ClimbHintAssist is attached to the shelf and cart tutorial roots; authored transforms and trace sizes are unchanged.
+- Enter within 2.5 m of route start; show after 8 seconds without 0.15 m upward player-origin progress. Eye height is not progress.
+- Exit distance 3.3 m provides hysteresis. Leaving resets the wait; existing cart parking-zone restriction still applies.
+- Once visible, retain guidance during climbing. Reaching the top within 0.85 m horizontally and 0.25 m vertically for 2 seconds, or grabbing the assigned shelf wire, completes it after a 3-second grace period.
+- Completion is per route, per play session, not persisted to disk. Both text and traces fade over 0.7 seconds.
+- Shelf wire is explicitly linked to prefab instance 951575999 (world position approximately 97.015, 3.994, 63.088); grabbing a different wire does not complete it.
+- CartClimbTutorialZone owns placement and zone eligibility; ClimbHintAssist owns rendering visibility when present. Do not add a second independent renderer visibility writer.
+- ClimbHintState timing checks and C# compilation passed; headset behavior and shader import still require an in-Unity play test.

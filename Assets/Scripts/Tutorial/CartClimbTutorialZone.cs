@@ -17,11 +17,14 @@ public sealed class CartClimbTutorialZone : MonoBehaviour
     Vector3 localPosition, originalPosition;
     Quaternion localRotation, originalRotation;
     bool visible;
+    public bool IsInZone => visible;
+    ClimbHintAssist assistance;
     Vector3[] groundPositions, groundLocalPositions;
     Quaternion[] groundRotations, groundLocalRotations;
 
     void OnEnable()
     {
+        assistance = GetComponent<ClimbHintAssist>();
         visuals = GetComponentsInChildren<Renderer>(true);
         originalHidden = new bool[visuals.Length];
         for (int i = 0; i < visuals.Length; i++)
@@ -77,6 +80,7 @@ public sealed class CartClimbTutorialZone : MonoBehaviour
             && Mathf.Abs(d.y) <= Mathf.Max(0, zoneHalfExtents.y - inset)
             && Mathf.Abs(d.z) <= Mathf.Max(0, zoneHalfExtents.z - inset);
         if (visuals == null) return;
+        if (assistance && assistance.isActiveAndEnabled) return;
         for (int i = 0; i < visuals.Length; i++)
             if (visuals[i]) visuals[i].forceRenderingOff = originalHidden[i] || !visible;
     }

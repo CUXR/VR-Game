@@ -64071,6 +64071,7 @@ GameObject:
   m_Component:
   - component: {fileID: 780511050005}
   - component: {fileID: 780511051002}
+  - component: {fileID: 780511071001}
   m_Layer: 0
   m_Name: Climbing Flow - Shelf Wire
   m_TagString: Untagged
@@ -66608,6 +66609,7 @@ GameObject:
   - component: {fileID: 780511050002}
   - component: {fileID: 780511061002}
   - component: {fileID: 780511069200}
+  - component: {fileID: 780511071002}
   m_Layer: 0
   m_Name: Climbing Wall Flow - Cart Wall
   m_TagString: Untagged
@@ -68207,3 +68209,64 @@ SceneRoots:
   - {fileID: 242698257}
   - {fileID: 780511050002}
   - {fileID: 780511050005}
+--- !u!114 &780511071001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780511051000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b89cac43b36db499aa701f97268bbc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ClimbHintAssist
+  routeStart: {fileID: 780511052001}
+  routeTop: {fileID: 780511052061}
+  completionWire: {fileID: 780511071003}
+  findNearbyWire: 0
+  enterDistance: 2.5
+  exitDistance: 3.3
+  waitSeconds: 8
+  progressHeight: 0.15
+  topRadius: 0.85
+  topHeightTolerance: 0.25
+  topHoldSeconds: 2
+  finishDelay: 3
+  fadeSeconds: 0.7
+--- !u!114 &780511071002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780511061000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b89cac43b36db499aa701f97268bbc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ClimbHintAssist
+  routeStart: {fileID: 780511062001}
+  routeTop: {fileID: 780511062061}
+  completionWire: {fileID: 0}
+  findNearbyWire: 0
+  enterDistance: 2.5
+  exitDistance: 3.3
+  waitSeconds: 8
+  progressHeight: 0.15
+  topRadius: 0.85
+  topHeightTolerance: 0.25
+  topHoldSeconds: 2
+  finishDelay: 3
+  fadeSeconds: 0.7
+--- !u!114 &780511071003 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1493547370923355906, guid: 870563fb5d6a743f8a7477415d2c60b8, type: 3}
+  m_PrefabInstance: {fileID: 951575999}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9ee3f59466614cbf8a3256040c7c667, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Wire

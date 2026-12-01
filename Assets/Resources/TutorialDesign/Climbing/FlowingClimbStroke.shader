@@ -7,6 +7,7 @@ Shader "Tutorial/Flowing Climb Stroke"
         _StrokeProgress ("Lifecycle", Range(0,1)) = 1
         _HDRIntensity ("Emission", Float) = 1
         _Impact ("Head impact", Float) = 0
+        [HideInInspector] _HintOpacity ("Hint opacity", Range(0,1)) = 1
         _InternalFlowSpeed ("Downward flow speed", Float) = 0.32
         _FlowStrength ("Flow strength", Range(0,1)) = 0.1
         _NearDistance ("Near distance (m)", Float) = 0.7
@@ -34,6 +35,7 @@ Shader "Tutorial/Flowing Climb Stroke"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Tint, _ViewerPosition;
                 float _StrokeProgress, _HDRIntensity, _Impact;
+                float _HintOpacity;
                 float _InternalFlowSpeed, _FlowStrength;
                 float _NearDistance, _FarDistance, _FarBrightness;
             CBUFFER_END
@@ -93,7 +95,7 @@ Shader "Tutorial/Flowing Climb Stroke"
                 float3 viewer = _ViewerPosition.w > 0.5 ? _ViewerPosition.xyz : GetCameraPositionWS();
                 float attenuation = lerp(1.0,_FarBrightness,smoothstep(_NearDistance,
                     max(_NearDistance+0.01,_FarDistance),distance(viewer,input.positionWS)));
-                float alpha = saturate(source.a * _Tint.a * envelope);
+                float alpha = saturate(source.a * _Tint.a * envelope) * saturate(_HintOpacity);
                 float energy = max(0.0,_HDRIntensity) * attenuation * (flow + head*_Impact);
                 return half4(source.rgb * _Tint.rgb * energy * alpha, alpha);
             }

@@ -10,6 +10,7 @@ TagManager:
   - Limb
   - Holdable
   - Wire
+  - VRHand
   layers:
   - Default
   - TransparentFX
@@ -21,8 +22,8 @@ TagManager:
   - Player
   - Environment
   - Enemy
-  - 
-  - 
+  - HoverCart
+  - Objects
   - 
   - 
   - 
@@ -56,3 +57,4 @@ TagManager:
   - Light Layer 5
   - Light Layer 6
   - Light Layer 7
+  m_MigratedRenderPipelines: []

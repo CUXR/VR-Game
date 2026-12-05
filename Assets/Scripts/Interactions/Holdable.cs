@@ -6,6 +6,8 @@ public class Holdable : MonoBehaviour, ThrowableInterface, InteractableInterface
     private Vector3 targetPos;
     private Transform holdPosition;
     private bool holding;
+    [UnityEngine.Scripting.Preserve]
+    public bool IsHeld => holding;
     private bool objectPressed;
     private Vector3 size;
     private float rangeTimer = 0f;
@@ -45,6 +47,8 @@ public class Holdable : MonoBehaviour, ThrowableInterface, InteractableInterface
     [Header("Display")]
     public Outline outline; // outline settings
     public string tutorialText = ""; // tutorial text, empty if nothing
+
+    public AudioSource sound;
 
     void Start()
     {
@@ -92,6 +96,7 @@ public class Holdable : MonoBehaviour, ThrowableInterface, InteractableInterface
         targetPos = holdPosition.TransformPoint(holdOffset);
         rb.MovePosition(targetPos);
         holding = true;
+        if (sound != null) sound.Play();
     }
 
     public void Release()
